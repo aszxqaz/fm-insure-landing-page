@@ -1,0 +1,11 @@
+@custom-variant reveal-visible {
+  &:where([data-reveal][data-reveal-state="visible"]) {
+    @slot;
+  }
+}
+
+@custom-variant reveal-hidden {
+  &:where([data-reveal]:not([data-reveal-state="visible"])) {
+    @slot;
+  }
+}

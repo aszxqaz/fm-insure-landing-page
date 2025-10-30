@@ -1,0 +1,46 @@
+---
+import data from "../data.json";
+const delays = [
+  "xl:reveal-visible:delay-500",
+  "xl:reveal-visible:delay-1000",
+  "xl:reveal-visible:delay-1500",
+  "xl:reveal-visible:delay-2000",
+];
+---
+
+<section class:list={["constrained py-35 md:py-30 xl:py-40"]}>
+  <div
+    data-reveal
+    data-reveal-id="features"
+    class:list={[
+      "flex flex-col items-center xl:items-start text-center xl:text-start",
+      "xl:reveal-hidden:opacity-0 xl:reveal-hidden:translate-y-12 xl:reveal-visible:opacity-100 xl:reveal-visible:translate-y-0 xl:reveal-visible:transition-all xl:reveal-visible:duration-1000",
+    ]}
+  >
+    <hr class="separator mb-10 xl:mb-16" />
+    <h2 class="heading text-5xl xl:text-7xl mb-20 xl:mb-24">We’re different</h2>
+    <div class="flex flex-col items-center gap-14 xl:flex-row xl:gap-8">
+      {
+        data.features.map((feature, i) => {
+          return (
+            <dl
+              data-reveal
+              data-reveal-parent="features"
+              class:list={[
+                "flex-1 max-w-md",
+                "xl:reveal-hidden:opacity-0 xl:reveal-hidden:-translate-x-6 xl:reveal-visible:opacity-100 xl:reveal-visible:translate-x-0 xl:reveal-visible:transition-all xl:reveal-visible:duration-1000",
+                delays[i],
+              ]}
+            >
+              <img src={feature.icon} class="max-xl:mx-auto mb-8" />
+              <dt class="heading text-3xl leading-[1.35] tracking-[-0.014em] mb-4">
+                {feature.title}
+              </dt>
+              <dd>{feature.description}</dd>
+            </dl>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

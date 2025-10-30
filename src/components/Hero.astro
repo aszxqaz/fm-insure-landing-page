@@ -1,0 +1,113 @@
+---
+import IntroDesktopAVIF from "../assets/images/image-intro-desktop.avif";
+import IntroDesktopJPG from "../assets/images/image-intro-desktop.jpg";
+import IntroMobileAVIF from "../assets/images/image-intro-mobile.avif";
+import IntroMobileJPG from "../assets/images/image-intro-mobile.jpg";
+import IntroTabletAVIF from "../assets/images/image-intro-tablet.avif";
+import IntroTabletJPG from "../assets/images/image-intro-tablet.jpg";
+---
+
+<section class="hero">
+  <div
+    data-reveal
+    class:list={[
+      "hero__content relative overflow-x-clip text-on-primary max-xl:bg-primary max-xl:text-center max-xl:py-24 max-xl:px-6",
+      "xl:reveal-hidden:opacity-0 xl:reveal-hidden:-translate-x-12 xl:reveal-visible:opacity-100 xl:reveal-visible:translate-x-0 xl:reveal-visible:transition-all xl:reveal-visible:duration-1000",
+    ]}
+  >
+    <hr class="max-xl:hidden xl:block xl:w-[150px] xl:mb-16" />
+    <h1
+      class:list={[
+        "mb-4 xl:mb-6",
+        "heading text-5xl/[0.9] xl:text-7xl text-on-primary",
+      ]}
+    >
+      Humanizing your insurance.
+    </h1>
+    <p class="max-xl:max-w-136.25 max-xl:mx-auto">
+      Get your life insurance coverage easier and faster. We blend our expertise
+      and technology to help you find the plan that’s right for you. Ensure you
+      and your loved ones are protected.
+    </p>
+    <a
+      href="#"
+      class="mt-8 inline-block button text-white hover:bg-white hover:text-gray-950 hover:border-white transition-colors duration-300"
+      >View plans</a
+    >
+    <svg
+      aria-hidden="true"
+      width={485}
+      height={452}
+      class="absolute left-[-258px] md:left-[-275px] top-[-280px] xl:hidden text-purple-500"
+    >
+      <use xlink:href="#bg-pattern"></use>
+    </svg>
+    <svg
+      aria-hidden="true"
+      class="absolute w-[338px] h-[314px] md:w-[377px] md:h-[351px] bottom-[-141px] right-[-254px] md:bottom-[-198px] md:right-[-187px] xl:hidden text-purple-500"
+    >
+      <use xlink:href="#bg-pattern"></use>
+    </svg>
+  </div>
+  <picture
+    data-reveal
+    class:list={[
+      "hero__picture z-10",
+      "xl:reveal-hidden:opacity-0 xl:reveal-hidden:translate-x-12 xl:reveal-visible:opacity-100 xl:reveal-visible:translate-x-0 xl:reveal-visible:transition-all xl:reveal-visible:duration-1000",
+    ]}
+  >
+    <source
+      srcset={IntroDesktopAVIF.src}
+      type="image/avif"
+      media="(min-width: 80rem)"
+    />
+    <source
+      srcset={IntroDesktopJPG.src}
+      type="image/jpg"
+      media="(min-width: 80rem)"
+    />
+    <source
+      srcset={IntroTabletAVIF.src}
+      type="image/avif"
+      media="(min-width: 35rem)"
+    />
+    <source
+      srcset={IntroTabletJPG.src}
+      type="image/jpg"
+      media="(min-width: 35rem)"
+    />
+    <source srcset={IntroMobileAVIF.src} type="image/avif" />
+    <source srcset={IntroMobileJPG.src} type="image/jpg" />
+    <img class="size-full object-cover" src={IntroMobileJPG.src} alt="" />
+  </picture>
+  <div
+    aria-hidden="true"
+    class="max-xl:hidden relative -z-10 h-full hero__background bg-primary pattern-desktop text-purple-500"
+  >
+    <svg
+      data-reveal
+      width={697}
+      height={649}
+      class:list={[
+        "absolute left-[-503px] bottom-[-463px]",
+        "reveal-hidden:opacity-0 reveal-visible:opacity-100 reveal-visible:transition-opacity reveal-visible:duration-2000 reveal-visible:delay-1000",
+      ]}
+    >
+      <use xlink:href="#bg-pattern"></use>
+    </svg>
+
+    <div class="absolute inset-0 overflow-clip">
+      <svg
+        data-reveal
+        width={697}
+        height={649}
+        class:list={[
+          "absolute right-[-262px] top-[-120px]",
+          "reveal-hidden:opacity-0 reveal-visible:opacity-100 reveal-visible:transition-opacity reveal-visible:duration-2000 reveal-visible:delay-500",
+        ]}
+      >
+        <use xlink:href="#bg-pattern"></use>
+      </svg>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import Svg from "@cxa/astro-inline-svg";
+import LogoSVG from "../assets/icons/logo.svg";
+import data from "../data.json";
+const icons = import.meta.glob("/src/assets/icons/**/*.svg", {
+  eager: true,
+  as: "raw",
+});
+---
+
+<footer
+  class="relative isolate overflow-clip mt-30 px-6 py-22.5 lx:py-16.5 bg-gray-50"
+>
+  <div class="constrained">
+    <div
+      class="flex flex-col gap-8 xl:flex-row items-center xl:justify-between"
+    >
+      <a href="#" aria-label="Home">
+        <LogoSVG class="w-28" aria-hidden="true" />
+      </a>
+      <div class="flex gap-4">
+        {
+          data.footer.socials.map((social) => (
+            <a
+              href="#"
+              class="hover:text-gray-950 transition-colors duration-300"
+            >
+              <Svg
+                raw={icons[social.icon]}
+                aria-hidden="true"
+                class="w-6 h-6"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <hr class="text-gray-200 w-full h-px my-10" />
+    <nav>
+      <ul
+        class="grid gap-12 justify-center xl:justify-between md:grid-flow-col md:auto-cols-max xl:auto-cols-fr md:gap-16 xl:gap-8"
+      >
+        {
+          data.footer.categories.map((category) => (
+            <li class="text-sm/[1.15] font-bold tracking-[0.115em] uppercase max-md:text-center">
+              <h2 class="text-body mb-8">{category.title}</h2>
+              <ul class="flex flex-col gap-4">
+                {category.links.map((link) => (
+                  <li>
+                    <a href="#" class="inline-block text-primary">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <svg
+    width={697}
+    height={649}
+    aria-hidden="true"
+    class:list={[
+      "absolute rotate-180 -z-10",
+      "right-[-38px] top-[-477px] sm:right-1/2 sm:translate-x-1/2 xl:translate-x-0 xl:right-[unset] xl:left-[-170px] xl:top-[-419px]",
+      "text-gray-200",
+    ]}
+  >
+    <use xlink:href="#bg-pattern"> </use>
+  </svg>
+</footer>

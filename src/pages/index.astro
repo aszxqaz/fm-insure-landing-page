@@ -1,0 +1,35 @@
+---
+import favicon from "../assets/icons/favicon.png";
+import Banner from "../components/Banner.astro";
+
+import BgPattern from "../components/BgPattern.astro";
+import Features from "../components/Features.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/header/Header.astro";
+import Hero from "../components/Hero.astro";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon.src} />
+    <title>Frontend Mentor | Insure landing page</title>
+  </head>
+  <body class="text-base text-body">
+    <Header />
+    <main>
+      <Hero />
+      <Features />
+      <Banner />
+    </main>
+    <Footer />
+    <BgPattern />
+  </body>
+</html>
+
+<script>
+  import "../reveal/reveal";
+</script>

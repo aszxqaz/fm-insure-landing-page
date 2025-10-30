@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "../reveal/reveal.css";
+
+@layer base {
+  picture {
+    display: block;
+  }
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)
+      format("woff2"),
+    url(@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff)
+      format("woff");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Karla Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(@fontsource-variable/karla/files/karla-latin-wght-normal.woff2)
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --container-*: initial;
+
+  --color-white: rgb(255, 255, 255);
+  --color-gray-950: rgb(44, 40, 48);
+  --color-gray-700: rgb(131, 125, 136);
+  --color-gray-200: rgb(218, 218, 218);
+  --color-gray-50: rgb(250, 250, 250);
+  --color-blue-950: rgb(45, 38, 65);
+  --color-blue-500: rgb(150, 169, 198);
+  --color-pink-400: rgb(195, 150, 198);
+  --color-purple-500: rgb(158, 150, 198);
+
+  --font-sans: "Karla Variable", ui-sans-serif, sans-serif;
+  --font-serif: "DM Serif Display", ui-serif, serif;
+
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625;
+
+  --text-xl: 1.25rem; /* (20px) */
+  --text-3xl: 1.75rem; /* (28px) */
+  --text-4xl: 2.5rem; /* (40px) */
+  --text-5xl: 3rem; /* (48px) */
+  --text-6xl: 3.5rem; /* (56px) */
+  --text-7xl: 4.5rem; /* (72 px) */
+
+  --container-md: 26.25rem;
+  --container-group-content: 33.75rem;
+  --container-page-desktop: 69.375rem;
+  --spacing-frame-md: 24px;
+}
+
+@theme inline {
+  --color-body: var(--color-gray-700);
+  --color-heading: var(--color-gray-950);
+  --color-on-primary: var(--color-white);
+  --color-primary: var(--color-blue-950);
+}
+
+@layer components {
+  .constrained {
+    margin-inline: auto;
+    max-width: min(
+      var(--container-page-desktop),
+      100% - 2 * var(--spacing-frame-md)
+    );
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.95em 2.2em;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-widest);
+    line-height: 1.2;
+    text-transform: uppercase;
+    border: 1.5px solid currentColor;
+  }
+
+  .hero {
+    --_hero-space-col: calc((100% - var(--container-page-desktop)) / 2);
+    --hero-gap: 2rem;
+    --picture-height: clamp(28rem, 17.5rem + 21.875vw, 35rem);
+
+    display: grid;
+    grid-template-rows: var(--picture-height) auto;
+
+    > .hero__picture {
+      grid-row: 1 / 2;
+    }
+
+    > .hero__content {
+      grid-row: 2 / 3;
+    }
+
+    @media (min-width: 80rem) {
+      grid-template-columns: var(--_hero-space-col) 1fr var(--hero-gap) 1fr var(
+          --_hero-space-col
+        );
+      grid-template-rows: 105fr 495fr 155fr;
+
+      > .hero__content {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+
+      > .hero__picture {
+        aspect-ratio: 540 / 650;
+        grid-column: 4 / 5;
+        grid-row: 2 / 4;
+      }
+
+      > .hero__background {
+        z-index: -50;
+        grid-column: 1 / -1;
+        grid-row: 1 / -2;
+      }
+    }
+  }
+
+  .heading {
+    color: var(--color-gray-950);
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-normal);
+    line-height: 1;
+  }
+
+  .separator {
+    display: block;
+    width: 150px;
+    height: 1px;
+    background-color: var(--color-pink-400);
+  }
+}

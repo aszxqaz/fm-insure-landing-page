@@ -1,0 +1,63 @@
+---
+import MobileMenuCloseSVG from "../../assets/icons/icon-close.svg";
+import MobileMenuOpenSVG from "../../assets/icons/icon-hamburger.svg";
+import LogoSVG from "../../assets/icons/logo.svg";
+import data from "../../data.json";
+import MobileMenu from "./MobileMenu";
+---
+
+<header class="h-20 relative z-50 constrained flex items-center">
+  <a href="#" aria-label="Home" class="mr-auto">
+    <LogoSVG class="w-28" aria-hidden="true" />
+  </a>
+  <nav aria-label="Desktop" class="max-xl:hidden flex items-center gap-6">
+    {
+      data.header.links.map((link) => (
+        <a
+          href="#"
+          class:list={[
+            link.type == "button"
+              ? "button text-gray-950 border border-gray-950 hover:text-white hover:bg-gray-950"
+              : "text-gray-700 hover:text-gray-950",
+            "text-sm font-bold leading-4 tracking-widest uppercase transition-colors duration-300",
+          ]}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <MobileMenu
+    client:load
+    buttonClass="xl:hidden size-8 grid place-items-center"
+  >
+    <MobileMenuOpenSVG slot="open" />
+    <MobileMenuCloseSVG slot="close" />
+    <div class="px-6 py-10 fixed -z-10 left-0 top-20 w-full h-full bg-gray-950">
+      <nav aria-label="Mobile" class="flex flex-col items-center gap-6">
+        {
+          data.header.links.map((link) => (
+            <a
+              href="#"
+              class:list={[
+                link.type == "button" &&
+                  "button text-center py-2 w-full max-w-82",
+                "text-xl font-bold leading-loose tracking-[0.068em] uppercase text-white",
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <svg
+        aria-hidden="true"
+        width="881"
+        height="820"
+        class="absolute -z-10 text-blue-500 right-[-385px] bottom-[-541px] md:right-[-71px]"
+      >
+        <use xlink:href="#bg-pattern"></use>
+      </svg>
+    </div>
+  </MobileMenu>
+</header>
